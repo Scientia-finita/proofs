@@ -1,0 +1,29 @@
+{
+  "title": "Scientia Finita - Proofs: Constructive Lean 4 Formalization Without Non-Constructive Axioms",
+  "description": "Zero-Mathlib, zero-sorry, zero-Classical.choice Lean 4.15.0 formalization of four foundational pillars: Margolus bitwise-reversible block cellular automata involution and conservation, floating-point update underflow dead zones and delta-state exactness, exact rational SI dimensional Buckingham Pi invariants, and finite binomial sample-size lower bounds.",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "1.0.0",
+  "publication_date": "2026-12-01",
+  "creators": [
+    {
+      "name": "Karadavut, Zuhal",
+      "orcid": "0009-0008-0228-3282"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "constructive mathematics",
+    "formal verification",
+    "reversible cellular automata",
+    "dimensional analysis",
+    "statistical power"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://scientia-finita.github.io",
+      "relation": "isPartOf",
+      "scheme": "url"
+    }
+  ]
+}
