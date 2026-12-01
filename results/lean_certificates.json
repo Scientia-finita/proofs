@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0.0",
+  "project": "finitum",
+  "layer": "lean",
+  "lean_version": "4.36.0",
+  "uses_sorry": false,
+  "uses_classical_choice": false,
+  "constructive_audit": {
+    "total_finitum_kernel_declarations_audited": 55,
+    "verified_theorem_count": 55,
+    "module_count": 7,
+    "uses_sorry": false,
+    "uses_classical_choice": false,
+    "custom_axioms": 0
+  },
+  "modules": [
+    "Finitum.Causality",
+    "Finitum.Conservation",
+    "Finitum.Landauer",
+    "Finitum.Scaling",
+    "Finitum.Precision",
+    "Finitum.Operators",
+    "Finitum.Epistemology"
+  ],
+  "theorems": [
+    {
+      "module": "Finitum.Causality",
+      "name": "finite_causal_light_cone",
+      "qualified_name": "Finitum.Causality.finite_causal_light_cone",
+      "physical_meaning": "Radius-1 local lattice updates at (x, t) depend solely on initial slice [x - t, x + t], forbidding superluminal signaling beyond c = 1.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "finite_causal_light_cone_abs",
+      "qualified_name": "Finitum.Causality.finite_causal_light_cone_abs",
+      "physical_meaning": "Metric ball formulation of the finite causal light-cone: agreement on |y - x| <= t implies identical state at (x, t).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "outside_light_cone_invariant",
+      "qualified_name": "Finitum.Causality.outside_light_cone_invariant",
+      "physical_meaning": "Perturbations strictly outside the backward light cone (|p - x| > t) leave observable state at (x, t) strictly invariant.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "rule30_left_toggle",
+      "qualified_name": "Finitum.Causality.rule30_left_toggle",
+      "physical_meaning": "Flipping the left input bit (!l) unconditionally inverts Wolfram Rule 30 cell output for every (c, r) pair.",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "rule30Step_isRadiusOneLocal",
+      "qualified_name": "Finitum.Causality.rule30Step_isRadiusOneLocal",
+      "physical_meaning": "Synchronous 1D Wolfram Rule 30 evolution satisfies strict radius-1 spatial locality.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "rule30_quiet_ahead_of_front",
+      "qualified_name": "Finitum.Causality.rule30_quiet_ahead_of_front",
+      "physical_meaning": "Flipping origin x0 at t = 0 produces zero causal disturbance ahead of the front (y > x0 + t).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Causality",
+      "name": "rule30_sharp_light_cone_edge",
+      "qualified_name": "Finitum.Causality.rule30_sharp_light_cone_edge",
+      "physical_meaning": "Flipping origin x0 at t = 0 deterministically flips site x0 + t at tick t on every background configuration, proving exact causal speed c = 1.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "rca_time_reversal_bijective",
+      "qualified_name": "Finitum.Conservation.rca_time_reversal_bijective",
+      "physical_meaning": "Second-order reversible cellular automata satisfy timeReverse (step f (timeReverse (step f state))) = state with zero information loss.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "stepInverse_step",
+      "qualified_name": "Finitum.Conservation.stepInverse_step",
+      "physical_meaning": "Explicit inverse stepInverse f exactly cancels forward symplectic step f (left inverse).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "step_stepInverse",
+      "qualified_name": "Finitum.Conservation.step_stepInverse",
+      "physical_meaning": "Forward symplectic step f exactly cancels stepInverse f (right inverse), establishing microscopic bijectivity.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "step_injective",
+      "qualified_name": "Finitum.Conservation.step_injective",
+      "physical_meaning": "Discrete Liouville injectivity: distinct phase-space microstates never merge under second-order evolution.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "iteratePhase_inverse_cancel",
+      "qualified_name": "Finitum.Conservation.iteratePhase_inverse_cancel",
+      "physical_meaning": "Arbitrary t-step forward reversible trajectories are inverted bit-for-bit by t inverse steps.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "hppBlock_involutive",
+      "qualified_name": "Finitum.Conservation.hppBlock_involutive",
+      "physical_meaning": "Toffoli-Margolus 2x2 HPP collision-streaming operator is an exact involution (hppBlock (hppBlock b) = b).",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "hppBlock_conserves_popcount",
+      "qualified_name": "Finitum.Conservation.hppBlock_conserves_popcount",
+      "physical_meaning": "Toffoli-Margolus 2x2 HPP block rule strictly conserves exact integer particle count across all 16 states.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "hppBlock_conserves_momentum",
+      "qualified_name": "Finitum.Conservation.hppBlock_conserves_momentum",
+      "physical_meaning": "Toffoli-Margolus 2x2 HPP block rule strictly conserves net 2D lattice momentum vector across collisions and streaming.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "hppGrid_conserves_popcount",
+      "qualified_name": "Finitum.Conservation.hppGrid_conserves_popcount",
+      "physical_meaning": "Global particle mass is strictly conserved across any finite partition of 2x2 Margolus-HPP blocks.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Conservation",
+      "name": "hpp_all16_bijection_witness",
+      "qualified_name": "Finitum.Conservation.hpp_all16_bijection_witness",
+      "physical_meaning": "Exhaustive 16-microstate certificate verifying duplicate-free HPP permutation and conserved total particle sum 32.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "fin_succ_not_injective",
+      "qualified_name": "Finitum.Landauer.fin_succ_not_injective",
+      "physical_meaning": "Constructive finite pigeonhole theorem: no map Fin (n + 1) -> Fin n is injective (proved via executable collision search without Classical.choice).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "finite_compression_collision",
+      "qualified_name": "Finitum.Landauer.finite_compression_collision",
+      "physical_meaning": "Constructive state compression theorem: every map Fin m -> Fin n with n < m exhibits an explicit 2-to-1 state collision.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "bitvec_quantization_collision",
+      "qualified_name": "Finitum.Landauer.bitvec_quantization_collision",
+      "physical_meaning": "Landauer bit-erasure theorem: quantizing b1-bit words down to b2 < b1 bits forces irreversible microstate collisions.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "robin_thermodynamic_bounds",
+      "qualified_name": "Finitum.Landauer.robin_thermodynamic_bounds",
+      "physical_meaning": "Discrete Maximum Principle for convex Robin cooling: min T_mould T_curr <= T_next <= max T_mould T_curr.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "robin_monotone_cooling",
+      "qualified_name": "Finitum.Landauer.robin_monotone_cooling",
+      "physical_meaning": "Monotone cooling law: when T_mould <= T_curr under stable weights 0 <= p <= q, T_mould <= T_next <= T_curr.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "stencil3_maximum_principle",
+      "qualified_name": "Finitum.Landauer.stencil3_maximum_principle",
+      "physical_meaning": "3-point interior heat stencil with nonnegative conservative weights cannot create unphysical local extrema.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Landauer",
+      "name": "supercritical_cfl_violates_positivity",
+      "qualified_name": "Finitum.Landauer.supercritical_cfl_violates_positivity",
+      "physical_meaning": "CFL violation witness: supercritical Fo = 1 > 1/2 drives a nonnegative [0, 100, 0] pulse to unphysical negative temperature -100.",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "pi_group_log_invariant",
+      "qualified_name": "Finitum.Scaling.pi_group_log_invariant",
+      "physical_meaning": "Buckingham Pi gauge invariance (log-scale): any exponent vector in the integer nullspace D * e = 0 is strictly invariant under SI unit rescaling.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "pi_group_rat_power_invariant",
+      "qualified_name": "Finitum.Scaling.pi_group_rat_power_invariant",
+      "physical_meaning": "Exact multiplicative Q+ power-group invariance of dimensionless Pi-monomials under positive rational unit transformations.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "fourier_in_nullspace",
+      "qualified_name": "Finitum.Scaling.fourier_in_nullspace",
+      "physical_meaning": "Fourier number Fo = alpha * t / Lc^2 lies in the exact integer nullspace of the 7x9 SI dimensional matrix.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "biot_in_nullspace",
+      "qualified_name": "Finitum.Scaling.biot_in_nullspace",
+      "physical_meaning": "Biot number Bi = h * Lc / kappa lies in the exact integer nullspace of the 7x9 SI dimensional matrix.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "stefan_in_nullspace",
+      "qualified_name": "Finitum.Scaling.stefan_in_nullspace",
+      "physical_meaning": "Stefan number Ste = cp * dT / Lf lies in the exact integer nullspace of the 7x9 SI dimensional matrix.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "courant_in_nullspace",
+      "qualified_name": "Finitum.Scaling.courant_in_nullspace",
+      "physical_meaning": "Courant number Co = c * t / Lc lies in the exact integer nullspace of the 7x9 SI dimensional matrix.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Scaling",
+      "name": "all_canonical_pi_groups_dimensionless",
+      "qualified_name": "Finitum.Scaling.all_canonical_pi_groups_dimensionless",
+      "physical_meaning": "Unified certificate confirming Fo, Bi, Ste, and Co are simultaneously dimensionless across all 7 SI base units.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "stagnation_deadzone",
+      "qualified_name": "Finitum.Precision.stagnation_deadzone",
+      "physical_meaning": "Exact Stagnation Deadzone Theorem: whenever 2 * |delta| < step, roundStep step (k * step + delta) = k * step (100% perturbation erasure).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "stagnation_deadzone_grid",
+      "qualified_name": "Finitum.Precision.stagnation_deadzone_grid",
+      "physical_meaning": "Divisibility form of stagnation deadzone: any grid-aligned state B % step = 0 absorbs sub-half-ULP increments.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "unshifted_freezes_forever",
+      "qualified_name": "Finitum.Precision.unshifted_freezes_forever",
+      "physical_meaning": "Infinite-horizon stagnation: n repeated sub-half-ULP updates leave an unshifted state frozen at k * step for all n.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "earth_288K_fp32_stagnation_witness",
+      "qualified_name": "Finitum.Precision.earth_288K_fp32_stagnation_witness",
+      "physical_meaning": "Concrete 288 K IEEE-754 FP32 stagnation witness: 10 uK radiative heating added to 288 K (ulp_32 = 30.52 uK) rounds back to exact 288 K.",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "cmb_2_725K_stagnation_witness",
+      "qualified_name": "Finitum.Precision.cmb_2_725K_stagnation_witness",
+      "physical_meaning": "Concrete 2.725 K CMB stagnation witness: 18 uK primordial anisotropy on 1 mK grid and 100 nK SZ shift in FP32 suffer 100% erasure.",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "shifted_perturbation_exact",
+      "qualified_name": "Finitum.Precision.shifted_perturbation_exact",
+      "physical_meaning": "Shifted perturbation (base, delta) splitting preserves arbitrary unit-scale increments without macroscopic deadzone.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "shifted_recenter_lossless",
+      "qualified_name": "Finitum.Precision.shifted_recenter_lossless",
+      "physical_meaning": "Periodic carry recentering from fine delta into coarse base conserves base + delta identically.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "defect_correction_contraction",
+      "qualified_name": "Finitum.Precision.defect_correction_contraction",
+      "physical_meaning": "Iterative defect-correction contraction: |r_{k+1}| * q <= |r_k| * p (0 <= p < q) implies |r_k| * q^k <= |r_0| * p^k.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Precision",
+      "name": "defect_correction_reaches_exact_zero",
+      "qualified_name": "Finitum.Precision.defect_correction_reaches_exact_zero",
+      "physical_meaning": "Mixed-precision defect correction reaches exact integer zero residual r_k = 0 once |r_0| * p^k < q^k.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "evalGate_involutive",
+      "qualified_name": "Finitum.Operators.evalGate_involutive",
+      "physical_meaning": "Every reversible gate primitive (NOT, PHASE, CNOT, SWAP) is strictly involutive: evalGate g (evalGate g s) = s.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "disjointSupport_commute",
+      "qualified_name": "Finitum.Operators.disjointSupport_commute",
+      "physical_meaning": "Gates acting on disjoint wire supports strictly commute: evalGate g1 (evalGate g2 s) = evalGate g2 (evalGate g1 s).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "evalCircuit_cancelAdjacent",
+      "qualified_name": "Finitum.Operators.evalCircuit_cancelAdjacent",
+      "physical_meaning": "Linear-time adjacent peephole cancellation preserves exact circuit state-transition semantics.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "length_cancelAdjacent_le",
+      "qualified_name": "Finitum.Operators.length_cancelAdjacent_le",
+      "physical_meaning": "Adjacent peephole cancellation never increases gate count ((cancelAdjacent c).length <= c.length).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "evalCircuit_optimize",
+      "qualified_name": "Finitum.Operators.evalCircuit_optimize",
+      "physical_meaning": "Commutation-and-cancellation circuit optimizer preserves exact operator semantics (evalCircuit (optimize c) = evalCircuit c).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "optimize_length_le",
+      "qualified_name": "Finitum.Operators.optimize_length_le",
+      "physical_meaning": "Commutation-and-cancellation circuit optimizer never increases gate count ((optimize c).length <= c.length).",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Operators",
+      "name": "nonlocal_commutation_cancellation_witness",
+      "qualified_name": "Finitum.Operators.nonlocal_commutation_cancellation_witness",
+      "physical_meaning": "Concrete 4-wire optimizer witness commuting spacelike gates to annihilate nested inverse pairs (5 gates -> 1 gate).",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "tiny_sample_never_ships",
+      "qualified_name": "Finitum.Epistemology.tiny_sample_never_ships",
+      "physical_meaning": "Tiny-sample epistemic gate guard: total < minSamples guarantees gateVerdict != .ship.",
+      "axioms": ["propext"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "zero_discordance_never_ships",
+      "qualified_name": "Finitum.Epistemology.zero_discordance_never_ships",
+      "physical_meaning": "Zero discordant evidence (lost = 0, gained = 0) never ships under any gating policy.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "ship_antitone_in_lost",
+      "qualified_name": "Finitum.Epistemology.ship_antitone_in_lost",
+      "physical_meaning": "Monotonicity in losses: if lost2 ships and lost1 <= lost2, then lost1 also ships.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "verdictRank_antitone_in_lost",
+      "qualified_name": "Finitum.Epistemology.verdictRank_antitone_in_lost",
+      "physical_meaning": "Global 3-level decision monotonicity: increasing discordant losses never increases verdictRank.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "choose_symm",
+      "qualified_name": "Finitum.Epistemology.choose_symm",
+      "physical_meaning": "Exact Pascal binomial symmetry: choose n k = choose n (n - k) for all k <= n.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "binom_tail_symm",
+      "qualified_name": "Finitum.Epistemology.binom_tail_symm",
+      "physical_meaning": "Exact two-sided McNemar binomial tail symmetry between lower and upper cumulative tails.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "binom_total_eq_two_pow",
+      "qualified_name": "Finitum.Epistemology.binom_total_eq_two_pow",
+      "physical_meaning": "Exact total binomial row weight sum_{j=0}^n choose n j = 2^n for division-free rational p-values.",
+      "axioms": ["propext", "Quot.sound"],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    },
+    {
+      "module": "Finitum.Epistemology",
+      "name": "epistemic_gate_concrete_witness",
+      "qualified_name": "Finitum.Epistemology.epistemic_gate_concrete_witness",
+      "physical_meaning": "Concrete finite-sample witness verifying 0/8 tiny-sample hold, 2/18 N=100 ship, and choose 20 6 = choose 20 14 = 38760.",
+      "axioms": [],
+      "uses_sorry": false,
+      "uses_classical_choice": false
+    }
+  ],
+  "numerical_witnesses": [
+    {
+      "id": "earth_288K_fp32_deadzone",
+      "module": "Finitum.Precision",
+      "description": "Earth 288 K in IEEE-754 binary32 (2^-30 K ticks, ulp_32 = 2^-15 K = 32768 ticks): +10 uK (10737 ticks) radiative heating rounds identically back to 288 K while shifted (base, delta) preserves exact drift.",
+      "base_ticks": 309237645312,
+      "step_ticks": 32768,
+      "perturbation_ticks": 10737,
+      "unshifted_after_step": 309237645312,
+      "shifted_total_after_1000_steps": 309248382312,
+      "verified": true
+    },
+    {
+      "id": "cmb_2_725K_deadzone",
+      "module": "Finitum.Precision",
+      "description": "CMB 2.725 K stagnation on 1 mK grid (+18 uK primordial anisotropy erased) and IEEE-754 binary32 (+100 nK SZ shift erased).",
+      "mk_grid_base_uk": 2725000,
+      "mk_grid_step_uk": 1000,
+      "anisotropy_uk": 18,
+      "mk_grid_rounded_uk": 2725000,
+      "fp32_base_ticks": 2925946368,
+      "fp32_step_ticks": 256,
+      "fp32_delta_ticks": 107,
+      "fp32_rounded_ticks": 2925946368,
+      "verified": true
+    },
+    {
+      "id": "thermo_wave_nullspace_check",
+      "module": "Finitum.Scaling",
+      "description": "Fourier (Fo), Biot (Bi), Stefan (Ste), and Courant (Co) integer exponent vectors evaluate to exact zero across all 7 SI base dimensions.",
+      "fourier_dim_l1_norm": 0,
+      "biot_dim_l1_norm": 0,
+      "stefan_dim_l1_norm": 0,
+      "courant_dim_l1_norm": 0,
+      "verified": true
+    },
+    {
+      "id": "hpp_16_state_bijection",
+      "module": "Finitum.Conservation",
+      "description": "Toffoli-Margolus HPP 2x2 reversible block rule permutes all 16 microstates bijectively while conserving total particle count 32.",
+      "state_count": 16,
+      "duplicate_free_image": true,
+      "total_popcount_before": 32,
+      "total_popcount_after": 32,
+      "verified": true
+    },
+    {
+      "id": "landauer_constructive_collision_witness",
+      "module": "Finitum.Landauer",
+      "description": "Executable constructive pigeonhole witness finder extracts an explicit 2-to-1 microstate collision under quantization without Classical.choice.",
+      "domain_size": 9,
+      "codomain_size": 8,
+      "colliding_microstate_a": 6,
+      "colliding_microstate_b": 7,
+      "shared_macrostate": 3,
+      "verified": true
+    },
+    {
+      "id": "nonlocal_gate_commutation_optimization",
+      "module": "Finitum.Operators",
+      "description": "Commutation-aware reversible optimizer migrates spacelike gates across 4 wires and cancels nested involutions (5 gates -> 1 gate).",
+      "input_gate_count": 5,
+      "optimized_gate_count": 1,
+      "verified": true
+    },
+    {
+      "id": "finitary_mcnemar_epistemic_gate",
+      "module": "Finitum.Epistemology",
+      "description": "Exact finite-sample discordant gate holds tiny N=8 (0 lost, 8 gained) inconclusive, ships N=100 (2 lost, 18 gained), and verifies C(20,6) = C(20,14) = 38760.",
+      "tiny_sample_verdict": "inconclusive",
+      "powered_sample_verdict": "ship",
+      "choose_20_6": 38760,
+      "choose_20_14": 38760,
+      "verified": true
+    }
+  ]
+}
